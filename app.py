@@ -42,5 +42,24 @@ def chuyen_lop(ma_sv, lop_cu, lop_moi):
  src["ds_sv"].remove(ma_sv)
  dst["ds_sv"].append(ma_sv)
  return True
+def chuyen_lop(ma_sv, lop_cu, lop_moi):
+    if not ma_sv or not lop_cu or not lop_moi or lop_cu == lop_moi:
+        return False
+
+    src = _tim_lop(lop_cu)
+    dst = _tim_lop(lop_moi)
+
+    if src is None or dst is None:
+        return False
+    if ma_sv not in src["ds_sv"]:
+        return False
+    if len(dst["ds_sv"]) >= dst["si_so"]:
+        return False
+    if ma_sv in dst["ds_sv"]:
+        return False
+
+    src["ds_sv"].remove(ma_sv)
+    dst["ds_sv"].append(ma_sv)
+    return True
 if __name__ == "__main__":
  print("Đăng ký lớp kỹ năng")
