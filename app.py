@@ -18,6 +18,16 @@ def dang_ky(ma_lop, ma_sv):
             return True
  return False
 def xem_lop():
+    tong_hoc_phi = 0
+    for item in lop:
+        so_luong = len(item["ds_sv"])
+        print(
+            f"Ma lop: {item['ma']} | Ten lop: {item['ten']} | "
+            f"Da dang ky: {so_luong}/{item['si_so']}"
+        )
+        tong_hoc_phi += so_luong * HOC_PHI
+    return tong_hoc_phi
+def xem_lop():
  for item in lop:
         so_luong = len(item["ds_sv"])
         print(
