@@ -35,6 +35,12 @@ def xem_lop():
             f"Da dang ky: {so_luong}/{item['si_so']}"
         )
 def chuyen_lop(ma_sv, lop_cu, lop_moi):
- pass
+ src = _tim_lop(lop_cu)
+ dst = _tim_lop(lop_moi)
+ if src is None or dst is None:
+        return False
+ src["ds_sv"].remove(ma_sv)
+ dst["ds_sv"].append(ma_sv)
+ return True
 if __name__ == "__main__":
  print("Đăng ký lớp kỹ năng")
