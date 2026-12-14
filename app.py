@@ -18,7 +18,12 @@ def dang_ky(ma_lop, ma_sv):
             return True
  return False
 def xem_lop():
- pass
+ for item in lop:
+        so_luong = len(item["ds_sv"])
+        print(
+            f"Ma lop: {item['ma']} | Ten lop: {item['ten']} | "
+            f"Da dang ky: {so_luong}/{item['si_so']}"
+        )
 def chuyen_lop(ma_sv, lop_cu, lop_moi):
  pass
 if __name__ == "__main__":
